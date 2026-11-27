@@ -1,3 +1,3 @@
 pandas
-ployly
+plotly
 streamlit
