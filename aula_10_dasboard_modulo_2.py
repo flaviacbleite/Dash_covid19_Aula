@@ -7,7 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1zV1q1Uut4oCs_N3dOTUwOPkbPndmtNuX
 """
 
-!pip install -q streamlit
+
 
 import pandas as pd
 import plotly.express as px
@@ -17,7 +17,7 @@ st.set_page_config(page_title= 'DashCovid', layout= 'wide')
 
 st.title('DashCovid: dashboard da Covid-19 em 2020')
 
-df = pd.read_csv('/content/WHO_time_series.csv')
+df = pd.read_csv('WHO_time_series.csv')
 
 fig1 = px.histogram(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'Histograma de casos de covid')
 fig1.show()
