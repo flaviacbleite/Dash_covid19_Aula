@@ -20,7 +20,6 @@ st.title('DashCovid: dashboard da Covid-19 em 2020')
 df = pd.read_csv('WHO_time_series.csv')
 
 fig1 = px.histogram(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'Histograma de casos de covid - 2020')
-fig1 = px.line(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'Serie de casos de covid', color = 'Country')
 fig1.show()
 
 covid_paises = df.query ('Country == "Brazil" or Country == "India" or Country == "United States of America"')
