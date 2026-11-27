@@ -19,7 +19,13 @@ st.title('DashCovid: dashboard da Covid-19 em 2020')
 
 df = pd.read_csv('WHO_time_series.csv')
 
-fig1 = px.histogram(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'Histograma de casos de covid')
+fig1 = px.histogram(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'Histograma de casos de covid - 2020')
+fig1 = px.line(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'Serie de casos de covid', color = 'Country')
 fig1.show()
 
+covid_paises = covid.query ('Country == "Brazil" or Country == "India" or Country == "United States of America"')
+fig2 = px.line(covid_paises, x = 'Date_reported', y = 'Cumulative_cases', title= 'Serie de casos de covid', color = 'Country')
+fig2.show()
+
 st.plotly_chart(fig1, use_container_width=True)
+st.plotly_chart(fig2, use_container_width=True)
