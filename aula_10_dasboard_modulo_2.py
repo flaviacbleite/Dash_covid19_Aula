@@ -23,7 +23,7 @@ fig1 = px.histogram(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'His
 fig1 = px.line(df, x = 'Date_reported', y = 'Cumulative_cases', title= 'Serie de casos de covid', color = 'Country')
 fig1.show()
 
-covid_paises = covid.query ('Country == "Brazil" or Country == "India" or Country == "United States of America"')
+covid_paises = df.query ('Country == "Brazil" or Country == "India" or Country == "United States of America"')
 fig2 = px.line(covid_paises, x = 'Date_reported', y = 'Cumulative_cases', title= 'Serie de casos de covid', color = 'Country')
 fig2.show()
 
